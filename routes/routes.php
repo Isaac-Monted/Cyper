@@ -90,8 +90,12 @@ switch ($url) {
         require_once __DIR__ . '/../core/views/dashboard/main.html';
         break;
 
-    case 'contacto':
-        require_once __DIR__ . '/../core/views/contacto.php';
+    case 'camionetas':
+        require_once __DIR__ . '/../core/views/reports/camionetas/index.html';
+        break;
+
+    case 'seguimiento':
+        require_once __DIR__ . '/../core/views/reports/SeguimientoEsperanzas/index.html';
         break;
 
     // =================================================
