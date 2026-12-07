@@ -90,13 +90,49 @@ switch ($url) {
         require_once __DIR__ . '/../core/views/dashboard/main.html';
         break;
 
-    case 'camionetas':
-        require_once __DIR__ . '/../core/views/reports/camionetas/index.html';
+    case 'ComProTraVen':
+        require_once __DIR__ . '/../core/views/reports/ComProTraVen/index.html';
         break;
-
-    case 'seguimiento':
-        require_once __DIR__ . '/../core/views/reports/SeguimientoEsperanzas/index.html';
+    case 'CueConRasPorMes':
+        require_once __DIR__ . '/../core/views/reports/CueConRasPorMes/index.html';
         break;
+    case 'EntDePedPorCho':
+        require_once __DIR__ . '/../core/views/reports/EntDePedPorCho/index.html';
+        break;
+    case 'EntYSalPorAlm':
+        require_once __DIR__ . '/../core/views/reports/EntYSalPorAlm/index.html';
+        break;
+    case 'KilMerDet':
+        require_once __DIR__ . '/../core/views/reports/KilMerDet/index.html';
+        break;
+    case 'Nom':
+        require_once __DIR__ . '/../core/views/reports/Nom/index.html';
+        break;
+    case 'PedCosNeg':
+        require_once __DIR__ . '/../core/views/reports/PedCosNeg/index.html';
+        break;
+    case 'PedPorRut':
+        require_once __DIR__ . '/../core/views/reports/PedPorRut/index.html';
+        break;
+    case 'RepDeCam':
+        require_once __DIR__ . '/../core/views/reports/RepDeCam/index.html';
+        break;
+    case 'RegPorAgeALaSem':
+        require_once __DIR__ . '/../core/views/reports/RegPorAgeALaSem/index.html';
+        break;
+    case 'RegPorAgeAlDia':
+        require_once __DIR__ . '/../core/views/reports/RegPorAgeAlDia/index.html';
+        break;
+    case 'SalCli':
+        require_once __DIR__ . '/../core/views/reports/SalCli/index.html';
+        break;
+    case 'VenGen':
+        require_once __DIR__ . '/../core/views/reports/VenGen/index.html';
+        break;
+    case 'VenPorArt':
+        require_once __DIR__ . '/../core/views/reports/VenPorArt/index.html';
+        break;
+    
 
     // =================================================
     // MANEJO DE ERRORES
