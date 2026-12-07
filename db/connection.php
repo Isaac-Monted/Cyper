@@ -1,15 +1,24 @@
 <?php
 /* xd
- * creamos la conexion a la base de datos en una clase estatica
+ * creamos las conexiones a las bases de datos en una clase estatica
  */
 class Database{
-    public static function connect(){
+    private static function loadEnv(){
         // Cargar el autoload de Composer
         require __DIR__ . '/../vendor/autoload.php';
 
         // Cargar las variables de entorno desde el archivo .env
         $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../../usuario', 'settings.env');
         $dotenv->load();
+    }
+
+    // =====================================================
+    // CONEXION MYSQL
+    // =====================================================
+
+    public static function connect(){
+        // Llamar al autoload
+        self::loadEnv();
 
         // Activar el reporte de errores para depuración
         error_reporting(E_ALL);
@@ -29,5 +38,48 @@ class Database{
         $conexion->set_charset("utf8mb4");
         // Retornar la conexion
         return $conexion;
+    }
+
+    // =====================================================
+    // CONEXION SQL SERVER
+    // =====================================================
+
+    public static function connectSQLServer(){
+        // Llamar al autoload
+        self::loadEnv();
+
+        // Activar el reporte de errores para depuración
+        error_reporting(E_ALL);
+        ini_set('display_errors', 1);
+
+        // Credenciales de la base de datos
+        $servername = $_ENV['DB_MYHOST'];
+        $database   = $_ENV['DB_MYDATABASE'];
+        $username   = $_ENV['DB_MYUSER'];
+        $password   = $_ENV['DB_MYPASSWORD'];
+        $port       = $_ENV['DB_MYPORT'] ?? '1433';
+
+        // Crear la conexión
+        try {
+
+            $conexion = new PDO(
+                "sqlsrv:Server=$servername,$port;Database=$database",
+                $username,
+                $password
+            );
+
+            $conexion->setAttribute(
+                PDO::ATTR_ERRMODE,
+                PDO::ERRMODE_EXCEPTION
+            );
+
+            // Retornar la conexion
+            return $conexion;
+
+        } catch (PDOException $e) {
+
+            die("Error de conexión SQL Server: " . $e->getMessage());
+
+        }
     }
 }

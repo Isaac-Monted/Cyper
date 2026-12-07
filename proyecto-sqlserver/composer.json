@@ -1,0 +1,16 @@
+{
+    "name": "isaacmf/proyecto-sqlserver",
+    "description": "extenciones de php",
+    "autoload": {
+        "psr-4": {
+            "Isaacmf\\ProyectoSqlserver\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Isaac-Monted",
+            "email": "isaacmonted10@gmail.com"
+        }
+    ],
+    "require": {}
+}
