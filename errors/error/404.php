@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Opps Algo Salio Mal</title>
-        <link rel="stylesheet" href="<?= BASE_URL ?>styles/errors/errors.css">
+        <link rel="stylesheet" href="../styles/errors/errors.css">
     </head>
     <body>
         <div class="container">
