@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Opps Te Perdiste</title>
-        <link rel="stylesheet" href="../styles/errors/errors.css">
+        <link rel="stylesheet" href="<?= BASE_URL ?>styles/errors/errors.css">
     </head>
     <body>
         <div class="container">
@@ -19,7 +19,7 @@
                     try {
                         // helper pasando el parámetro
                         window.location.href =
-                        `../home`;
+                        `<?= BASE_URL ?>home`;
                     } catch (error) {
                         console.error("Error en la petición:", error);
                     }
