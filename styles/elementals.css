@@ -1,0 +1,43 @@
+
+:root{
+    --blanco:rgb(255,255,255);
+    --negro: rgb(26, 26, 26);
+    --gris: rgb(92, 92, 92);
+
+    --rojo: rgb(253, 82, 82);
+    --naranja: rgb(253, 150, 82);
+    --amarillo: rgb(253, 222, 82);
+    --verde: rgb(116, 253, 82);
+    --azul: rgb(82, 162, 253);
+    --azulOscuro: rgb(82, 85, 253);
+    --morado: rgb(148, 82, 253);
+    --rosa: rgb(253, 82, 196);
+    --cafe: rgb(182, 117, 73);
+
+    --fondo: rgb(204, 204, 204);
+}
+
+html {
+    font-family: 'Lucida Sans Unicode';
+    background-color: var(--fondo);
+}
+
+
+button {
+    font-family: 'Arial Black';
+    background-color: #272727;
+    color: #dadada;
+    padding: 1rem;
+    margin: 1rem;
+    border-radius: 18px;
+}
+
+button:hover {
+    background-color: #3f3f3f;
+    color: #dadada;
+}
+
+button:active {
+    background-color: #5f5d5d;
+    color: #dadada;
+}
