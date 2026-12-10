@@ -39,7 +39,7 @@ function EasterEgg(){
     const codigoError = 418;
 
     countEasterEgg += 1;
-    console.log(countEasterEgg);
+    //console.log(countEasterEgg);
 
     if (countEasterEgg == 10){
         try {
