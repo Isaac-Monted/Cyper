@@ -1,50 +1,51 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reporteador Pilarica</title>
-</head>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./styles/elementals.css">
+        <link rel="icon" href="./assets/report.ico" type="image/x-icon">
+        <title>Reporteador Pilarica</title>
+    </head>
 
-<body>
-    <h1>Venta General</h1>
-    <p>Este es el contenido visible de la página.</p>
+    <body>
+        <h1>Venta General</h1>
+        <p>Este es el contenido visible de la página.</p>
 
-    <form id="formVentas">
+        <form id="formVentas">
 
-        <label>Fecha inicial</label>
-        <input type="date" id="fechaInicio" name="fechaInicio" required>
+            <label>Fecha inicial</label>
+            <input type="date" id="fechaInicio" name="fechaInicio" required>
 
-        <label>Fecha final</label>
-        <input type="date" id="fechaFin" name="fechaFin" required>
+            <label>Fecha final</label>
+            <input type="date" id="fechaFin" name="fechaFin" required>
 
-        <button type="submit" id="btnConsultar">
-            Consultar ventas
-        </button>
+            <button type="submit" id="btnConsultar">
+                Consultar ventas
+            </button>
 
-    </form>
+        </form>
 
-    <div id="mensaje"></div>
+        <div id="mensaje"></div>
 
-    <table border="1" width="100%">
-        <thead>
-            <tr>
-                <th>Ruta</th>
-                <th>Cliente</th>
-                <th>Nombre</th>
-                <th>Importe</th>
-            </tr>
-        </thead>
+        <table border="1" width="100%">
+            <thead>
+                <tr>
+                    <th>Ruta</th>
+                    <th>Cliente</th>
+                    <th>Nombre</th>
+                    <th>Importe</th>
+                </tr>
+            </thead>
 
-        <tbody id="tablaVentas">
-            <tr>
-                <td colspan="4">Selecciona un periodo.</td>
-            </tr>
-        </tbody>
-    </table>
+            <tbody id="tablaVentas">
+                <tr>
+                    <td colspan="4">Selecciona un periodo.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <script src="/cypher/core/controllers/reports/VenGen/index.js"></script>
-    
-</body>
+        <script src="/cypher/core/controllers/reports/VenGen/index.js"></script>
 
+    </body>
 </html>
