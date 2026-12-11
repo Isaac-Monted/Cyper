@@ -5,7 +5,7 @@
 class Database{
     private static function loadEnv(){
         // Cargar el autoload de Composer
-        require __DIR__ . '/../vendor/autoload.php';
+        require __DIR__ . '/../proyecto-sqlserver/vendor/autoload.php';
 
         // Cargar las variables de entorno desde el archivo .env
         $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../../usuario', 'settings.env');
