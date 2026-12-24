@@ -1,14 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="./styles/elementals.css">
-        <link rel="icon" href="./assets/report.ico" type="image/x-icon">
-        <title>Reporteador Pilarica</title>
-    </head>
-    <body>
-        <h1>Regresos Por Agente A La Semana</h1>
-        <p>Este es el contenido visible de la página.</p>
-    </body>
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./styles/elementals.css">
+
+    <link rel="icon" href="./assets/report.ico" type="image/x-icon">
+
+    <title>Reporteador Pilarica</title>
+
+</head>
+
+<body>
+
+    <header class="report-header">
+
+        <h1>Regresos Por Agente en el Periodo</h1>
+
+        <p>
+            Consulta de artículos y cantidades de regreso agrupados por agente.
+        </p>
+
+    </header>
+
+    <!-- ==========================================
+         FILTROS DE CONSULTA
+    =========================================== -->
+
+    <section class="filters">
+
+        <form id="formReporte">
+
+            <input
+                type="hidden"
+                name="action"
+                value="getRegPorAgeALaSem"
+            >
+
+            <div class="filter-group">
+
+                <label for="fechaInicio">
+                    Fecha inicial
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaInicio"
+                    name="Inicio"
+                    required
+                >
+
+            </div>
+
+            <div class="filter-group">
+
+                <label for="fechaFinal">
+                    Fecha final
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaFinal"
+                    name="Final"
+                    required
+                >
+
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit" id="btnConsultar">
+                    Consultar
+                </button>
+
+                <button type="reset" id="btnLimpiar">
+                    Limpiar
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- ==========================================
+         MENSAJES DE ESTADO
+    =========================================== -->
+
+    <section
+        id="estadoConsulta"
+        aria-live="polite"
+    ></section>
+
+    <!-- ==========================================
+         RESULTADOS
+    =========================================== -->
+
+    <section class="results">
+
+        <div class="results-header">
+
+            <h2>Resultados</h2>
+
+            <span id="totalRegistros">
+                0 registros
+            </span>
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="tablaResultados">
+
+                <thead>
+                    <tr>
+                        <th>Resultados</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>
+                            Realiza una consulta para visualizar los datos.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <script
+        src="./core/controllers/reports/RegPorAgeALaSem/index.js"
+        defer
+    ></script>
+
+</body>
+
 </html>

@@ -1,199 +1,34 @@
-// =====================================================
-// EVENTOS DE LA VENTANA
-// =====================================================
 
-window.addEventListener('DOMContentLoaded', (event) => {
-    // Elementos del DOM
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ==========================================
+    // ELEMENTOS DEL DOM
+    // ==========================================
+
     const form = document.getElementById('formReporte');
-    const fechaInput = document.getElementById('fecha');
-    const agenteInput = document.getElementById('agente');
 
     const btnConsultar = document.getElementById('btnConsultar');
     const btnLimpiar = document.getElementById('btnLimpiar');
 
-    const tabla = document.getElementById('tablaResultados');
-    const totalRegistros = document.getElementById('totalRegistros');
     const estadoConsulta = document.getElementById('estadoConsulta');
+    const totalRegistros = document.getElementById('totalRegistros');
+    const tablaResultados = document.getElementById('tablaResultados');
 
-    // Endpoint PHP
+    const fechaInput = document.getElementById('fecha');
+    const agenteInput = document.getElementById('agente');
+
+    // ==========================================
+    // CONFIGURACIÓN
+    // ==========================================
+
+    // Ruta del modelo PHP
     const API_URL = './core/model/reports/RegPorAgeAlDia/index.php';
 
-    // Consultar reporte
-    form.addEventListener('submit', async (event) => {
+    // ==========================================
+    // MENSAJES DE ESTADO
+    // ==========================================
 
-        event.preventDefault();
-
-        const fecha = fechaInput.value;
-        const agente = agenteInput.value.trim();
-
-        if (!fecha || !agente) {
-            mostrarEstado('Ingresa la fecha y el agente.', 'error');
-            return;
-        }
-
-        await consultarReporte(fecha, agente);
-
-});
-
-// =====================================================
-// FUNCIONES
-// =====================================================
-
-async function consultarReporte(fecha, agente) {
-
-        try {
-
-            btnConsultar.disabled = true;
-            btnConsultar.textContent = 'Consultando...';
-
-            mostrarEstado('Consultando información...', 'info');
-
-            limpiarTabla();
-
-            const parametros = new URLSearchParams({
-                action: 'getRegPorAgeAlDia',
-                date: fecha,
-                agente: agente
-            });
-
-            const respuesta = await fetch(`${API_URL}?${parametros.toString()}`, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-
-            const resultado = await respuesta.json();
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    resultado.detalle ||
-                    resultado.error ||
-                    'Error al consultar el servidor.'
-                );
-            }
-
-            // El backend puede devolver un arreglo directamente
-            // o un objeto que contenga la propiedad data.
-            const registros = Array.isArray(resultado)
-                ? resultado
-                : resultado.data;
-
-            if (resultado.error) {
-                throw new Error(resultado.error);
-            }
-
-            if (!Array.isArray(registros) || registros.length === 0) {
-
-                totalRegistros.textContent = '0 registros';
-
-                mostrarEstado(
-                    'No se encontraron registros para los filtros seleccionados.',
-                    'warning'
-                );
-
-                return;
-            }
-
-            // Construir tabla
-            generarTabla(registros);
-
-            totalRegistros.textContent =
-                `${registros.length} registros`;
-
-            mostrarEstado(
-                'Consulta realizada correctamente.',
-                'success'
-            );
-
-        } catch (error) {
-
-            console.error('Error en la consulta:', error);
-
-            mostrarEstado(
-                error.message || 'Ocurrió un error al consultar.',
-                'error'
-            );
-
-        } finally {
-
-            btnConsultar.disabled = false;
-            btnConsultar.textContent = 'Consultar';
-
-        }
-
-    }
-
-    // Generar tabla dinámica
-    function generarTabla(registros) {
-
-        const thead = tabla.createTHead();
-        const tbody = tabla.createTBody();
-
-        // Obtener nombres de columnas del primer registro
-        const columnas = Object.keys(registros[0]);
-
-        // Crear encabezados
-        const filaEncabezado = thead.insertRow();
-
-        columnas.forEach(columna => {
-
-            const th = document.createElement('th');
-
-            th.textContent = columna;
-
-            filaEncabezado.appendChild(th);
-
-        });
-
-        // Crear filas
-        registros.forEach(registro => {
-
-            const fila = tbody.insertRow();
-
-            columnas.forEach(columna => {
-
-                const celda = fila.insertCell();
-
-                const valor = registro[columna];
-
-                celda.textContent =
-                    valor === null || valor === undefined
-                        ? ''
-                        : String(valor);
-
-            });
-
-        });
-
-    }
-
-    // Limpiar tabla
-    function limpiarTabla() {
-
-        tabla.replaceChildren();
-
-        const thead = tabla.createTHead();
-        const tbody = tabla.createTBody();
-
-        const encabezado = thead.insertRow();
-        const th = document.createElement('th');
-
-        th.textContent = 'Resultados';
-
-        encabezado.appendChild(th);
-
-        const fila = tbody.insertRow();
-        const celda = fila.insertCell();
-
-        celda.textContent = 'Sin información disponible.';
-
-        totalRegistros.textContent = '0 registros';
-
-    }
-
-    // Mostrar mensajes
-    function mostrarEstado(mensaje, tipo) {
+    function mostrarEstado(mensaje, tipo = 'info') {
 
         estadoConsulta.textContent = mensaje;
 
@@ -201,17 +36,290 @@ async function consultarReporte(fecha, agente) {
 
     }
 
-    // Limpiar formulario y resultados
-    btnLimpiar.addEventListener('click', () => {
-
-        limpiarTabla();
+    function limpiarEstado() {
 
         estadoConsulta.textContent = '';
         estadoConsulta.className = '';
 
+    }
+
+    // ==========================================
+    // TABLA DE RESULTADOS
+    // ==========================================
+
+    function limpiarTabla(
+        mensaje = 'Realiza una consulta para visualizar los datos.'
+    ) {
+
+        tablaResultados.innerHTML = '';
+
+        const thead = document.createElement('thead');
+        const tbody = document.createElement('tbody');
+
+        const trHead = document.createElement('tr');
+        const th = document.createElement('th');
+
+        th.textContent = 'Resultados';
+
+        trHead.appendChild(th);
+        thead.appendChild(trHead);
+
+        const trBody = document.createElement('tr');
+        const td = document.createElement('td');
+
+        td.textContent = mensaje;
+
+        trBody.appendChild(td);
+        tbody.appendChild(trBody);
+
+        tablaResultados.append(thead, tbody);
+
+        totalRegistros.textContent = '0 registros';
+
+    }
+
+    function generarTabla(data) {
+
+        // Eliminar completamente el contenido anterior
+        tablaResultados.innerHTML = '';
+
+        const thead = document.createElement('thead');
+        const tbody = document.createElement('tbody');
+
+        // Obtener columnas del primer registro
+        const columnas = Object.keys(data[0]);
+
+        // Crear encabezados
+        const trHead = document.createElement('tr');
+
+        columnas.forEach(columna => {
+
+            const th = document.createElement('th');
+
+            th.textContent = columna;
+
+            trHead.appendChild(th);
+
+        });
+
+        thead.appendChild(trHead);
+
+        // Crear filas
+        data.forEach(registro => {
+
+            const tr = document.createElement('tr');
+
+            columnas.forEach(columna => {
+
+                const td = document.createElement('td');
+
+                const valor = registro[columna];
+
+                td.textContent =
+                    valor === null || valor === undefined
+                        ? ''
+                        : String(valor);
+
+                tr.appendChild(td);
+
+            });
+
+            tbody.appendChild(tr);
+
+        });
+
+        // Insertar estructura completa
+        tablaResultados.append(thead, tbody);
+
+        // Actualizar contador
+        totalRegistros.textContent =
+            `${data.length} ${data.length === 1 ? 'registro' : 'registros'}`;
+
+    }
+
+    // ==========================================
+    // VALIDAR FORMULARIO
+    // ==========================================
+
+    function validarFormulario() {
+
+        if (!fechaInput.value || !agenteInput.value.trim()) {
+
+            mostrarEstado(
+                'Debes ingresar la fecha y el agente.',
+                'error'
+            );
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    // ==========================================
+    // CONSULTAR INFORMACIÓN
+    // ==========================================
+
+    async function consultarReporte(event) {
+
+        event.preventDefault();
+
+        limpiarEstado();
+
+        // Validar formulario
+        if (!validarFormulario()) {
+            return;
+        }
+
+        // Obtener datos del formulario
+        const fecha = fechaInput.value;
+        const agente = agenteInput.value.trim();
+
+        // Construir parámetros
+        const params = new URLSearchParams();
+
+        params.append('action', 'getRegPorAgeAlDia');
+        params.append('date', fecha);
+        params.append('agente', agente);
+
+        // Estado de carga
+        btnConsultar.disabled = true;
+        btnConsultar.textContent = 'Consultando...';
+
+        limpiarTabla('Consultando información...');
+
+        mostrarEstado(
+            'Obteniendo información del reporte...',
+            'info'
+        );
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}?${params.toString()}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }
+            );
+
+            // Comprobar respuesta HTTP
+            if (!response.ok) {
+
+                throw new Error(`Error HTTP: ${response.status}`);
+
+            }
+
+            const resultado = await response.json();
+
+            // Comprobar errores del servidor
+            if (resultado.error) {
+
+                throw new Error(
+                    resultado.detalle ||
+                    resultado.error
+                );
+
+            }
+
+            // Obtener registros
+            // El backend puede devolver un arreglo directamente
+            // o un objeto que contenga la propiedad data.
+            const data = Array.isArray(resultado)
+                ? resultado
+                : resultado.data;
+
+            // Validar estructura de respuesta
+            if (!Array.isArray(data)) {
+
+                throw new Error(
+                    'La respuesta del servidor no tiene un formato válido.'
+                );
+
+            }
+
+            // Comprobar resultados vacíos
+            if (data.length === 0) {
+
+                limpiarTabla('No se encontraron registros.');
+
+                mostrarEstado(
+                    'No se encontraron registros con los filtros seleccionados.',
+                    'warning'
+                );
+
+                return;
+
+            }
+
+            // Generar tabla
+            generarTabla(data);
+
+            mostrarEstado(
+                `Consulta completada. Se encontraron ${data.length} registros.`,
+                'success'
+            );
+
+        } catch (error) {
+
+            console.error(
+                'Error al consultar el reporte:',
+                error
+            );
+
+            limpiarTabla('No fue posible obtener los resultados.');
+
+            mostrarEstado(
+                error.message || 'Ocurrió un error al consultar el reporte.',
+                'error'
+            );
+
+        } finally {
+
+            // Restaurar botón
+            btnConsultar.disabled = false;
+            btnConsultar.textContent = 'Consultar';
+
+        }
+
+    }
+
+    // ==========================================
+    // LIMPIAR FORMULARIO
+    // ==========================================
+
+    function limpiarFormulario() {
+
+        limpiarEstado();
+
+        limpiarTabla();
+
+        btnConsultar.disabled = false;
+        btnConsultar.textContent = 'Consultar';
+
+    }
+
+    // ==========================================
+    // EVENTOS
+    // ==========================================
+
+    form.addEventListener('submit', consultarReporte);
+
+    btnLimpiar.addEventListener('click', () => {
+
+        // El botón reset limpia automáticamente los campos
+        limpiarFormulario();
+
     });
 
-    // Inicializar tabla
+    // ==========================================
+    // INICIALIZACIÓN
+    // ==========================================
+
     limpiarTabla();
 
 });
